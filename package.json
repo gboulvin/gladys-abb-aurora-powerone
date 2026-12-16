@@ -1,6 +1,6 @@
 {
   "name": "gladys-abb-aurora-powerone",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "ABB Aurora / Power-One solar inverter integration for Gladys Assistant.",
   "type": "module",

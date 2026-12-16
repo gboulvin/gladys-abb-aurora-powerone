@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-16
+
 ### Added
 
 - ABB Aurora / Power-One inverter support over an RS485-to-Ethernet gateway (local TCP): output power, grid voltage and current, energy of the day, total energy and temperature.
@@ -24,4 +26,5 @@ the notes of the version's GitHub Release.
 
 - The template demo devices, the Open-Meteo example and their manifest entries, tests and documentation.
 
-[Unreleased]: https://github.com/gboulvin/gladys-abb-aurora-powerone/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-abb-aurora-powerone/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-abb-aurora-powerone/releases/tag/v1.1.0
