@@ -3,79 +3,105 @@
   "type": "device",
   "name": "ABB Aurora PowerOne",
   "description": {
-    "en": "Aurora / Power-One (ABB) solar inverters over RS485: power, energy, temperature",
-    "fr": "Intégration ABB Aurora PowerOne pour Gladys Assistant.",
-    "de": "ABB Aurora PowerOne-Integration für Gladys Assistant.",
-    "es": "Integración de ABB Aurora PowerOne para Gladys Assistant."
+    "en": "Read ABB Aurora / Power-One solar inverters over RS485: power, energy, temperature",
+    "fr": "Lit les onduleurs solaires ABB Aurora / Power-One en RS485 : puissance, énergie, température",
+    "de": "Liest ABB Aurora / Power-One Solarwechselrichter per RS485: Leistung, Energie, Temperatur",
+    "es": "Lee inversores solares ABB Aurora / Power-One por RS485: potencia, energía, temperatura"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-abb-aurora-powerone:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-abb-aurora-powerone/main/cover.png",
   "categories": ["energy"],
-  "transports": ["local", "cloud"],
+  "transports": ["local"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
-      "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+      "label": {
+        "en": "RS485 gateway",
+        "fr": "Passerelle RS485",
+        "de": "RS485-Gateway",
+        "es": "Pasarela RS485"
       },
-      "links": [
-        {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
-        }
-      ]
+      "description": {
+        "en": "The inverter is reached through an RS485-to-Ethernet adapter on your network (TCP mode, no serial port needed). Enter its address below.",
+        "fr": "L'onduleur est joint via un adaptateur RS485-Ethernet de votre réseau (mode TCP, pas de port série requis). Indiquez son adresse ci-dessous.",
+        "de": "Der Wechselrichter wird über einen RS485-Ethernet-Adapter in Ihrem Netzwerk erreicht (TCP-Modus, kein serieller Port nötig). Geben Sie dessen Adresse unten ein.",
+        "es": "El inversor se alcanza mediante un adaptador RS485-Ethernet de su red (modo TCP, sin puerto serie). Indique su dirección abajo."
+      }
     },
     {
-      "key": "latitude",
+      "key": "host",
+      "type": "string",
+      "label": {
+        "en": "Gateway address",
+        "fr": "Adresse de la passerelle",
+        "de": "Gateway-Adresse",
+        "es": "Dirección de la pasarela"
+      },
+      "description": {
+        "en": "IP address or host name of the RS485-to-Ethernet adapter.",
+        "fr": "Adresse IP ou nom d'hôte de l'adaptateur RS485-Ethernet.",
+        "de": "IP-Adresse oder Hostname des RS485-Ethernet-Adapters.",
+        "es": "Dirección IP o nombre de host del adaptador RS485-Ethernet."
+      },
+      "placeholder": {
+        "en": "e.g. 192.168.1.50",
+        "fr": "ex. 192.168.1.50",
+        "de": "z. B. 192.168.1.50",
+        "es": "p. ej. 192.168.1.50"
+      },
+      "required": true
+    },
+    {
+      "key": "port",
       "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "label": {
+        "en": "Gateway TCP port",
+        "fr": "Port TCP de la passerelle",
+        "de": "TCP-Port des Gateways",
+        "es": "Puerto TCP de la pasarela"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
       "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "default": 8899,
+      "min": 1,
+      "max": 65535
     },
     {
-      "key": "longitude",
+      "key": "inverter_address",
       "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "label": {
+        "en": "Inverter RS485 address",
+        "fr": "Adresse RS485 de l'onduleur",
+        "de": "RS485-Adresse des Wechselrichters",
+        "es": "Dirección RS485 del inversor"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
+      "description": {
+        "en": "Address set on the inverter display (2 by default).",
+        "fr": "Adresse réglée sur l'écran de l'onduleur (2 par défaut).",
+        "de": "Am Display des Wechselrichters eingestellte Adresse (standardmäßig 2).",
+        "es": "Dirección configurada en la pantalla del inversor (2 por defecto)."
+      },
       "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "default": 2,
+      "min": 1,
+      "max": 63
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the inverter is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture de l'onduleur, en secondes (une minute minimum).",
+        "de": "Wie oft der Wechselrichter gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura del inversor, en segundos (mínimo un minuto)."
       },
       "required": false,
       "default": 300,
@@ -85,95 +111,155 @@
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the inverter connection",
+        "fr": "Tester la connexion à l'onduleur",
+        "de": "Verbindung zum Wechselrichter testen",
+        "es": "Probar la conexión con el inversor"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "inverter_online",
+      "label": {
+        "en": "Inverter back online",
+        "fr": "Onduleur de nouveau en ligne",
+        "de": "Wechselrichter wieder online",
+        "es": "Inversor de nuevo en línea"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The inverter answers again (typically at sunrise).",
+        "fr": "L'onduleur répond de nouveau (typiquement au lever du soleil).",
+        "de": "Der Wechselrichter antwortet wieder (typischerweise bei Sonnenaufgang).",
+        "es": "El inversor vuelve a responder (normalmente al amanecer)."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": { "en": "Inverter", "fr": "Onduleur", "de": "Wechselrichter", "es": "Inversor" }
         }
       ],
       "variables": [
         {
-          "key": "target",
-          "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "key": "power",
+          "type": "number",
+          "label": {
+            "en": "Output power (W)",
+            "fr": "Puissance de sortie (W)",
+            "de": "Ausgangsleistung (W)",
+            "es": "Potencia de salida (W)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "inverter_offline",
+      "label": {
+        "en": "Inverter offline",
+        "fr": "Onduleur hors ligne",
+        "de": "Wechselrichter offline",
+        "es": "Inversor sin conexión"
+      },
+      "description": {
+        "en": "The inverter stopped answering (typically at sunset).",
+        "fr": "L'onduleur ne répond plus (typiquement au coucher du soleil).",
+        "de": "Der Wechselrichter antwortet nicht mehr (typischerweise bei Sonnenuntergang).",
+        "es": "El inversor dejó de responder (normalmente al anochecer)."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": { "en": "Inverter", "fr": "Onduleur", "de": "Wechselrichter", "es": "Inversor" }
+        }
+      ],
+      "variables": [
+        {
+          "key": "daily_energy",
+          "type": "number",
+          "label": {
+            "en": "Energy produced today (kWh)",
+            "fr": "Énergie produite aujourd'hui (kWh)",
+            "de": "Heute erzeugte Energie (kWh)",
+            "es": "Energía producida hoy (kWh)"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_inverter",
+      "label": {
+        "en": "Read the inverter now",
+        "fr": "Lire l'onduleur maintenant",
+        "de": "Wechselrichter jetzt lesen",
+        "es": "Leer el inversor ahora"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Read the inverter immediately and update its values.",
+        "fr": "Lit l'onduleur immédiatement et met à jour ses valeurs.",
+        "de": "Liest den Wechselrichter sofort und aktualisiert seine Werte.",
+        "es": "Lee el inversor de inmediato y actualiza sus valores."
+      },
+      "timeout_seconds": 30,
       "outputs": [
         {
-          "key": "signalled",
+          "key": "online",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Inverter answered",
+            "fr": "L'onduleur a répondu",
+            "de": "Wechselrichter hat geantwortet",
+            "es": "El inversor respondió"
+          }
+        },
+        {
+          "key": "power",
+          "type": "number",
+          "label": {
+            "en": "Output power (W)",
+            "fr": "Puissance de sortie (W)",
+            "de": "Ausgangsleistung (W)",
+            "es": "Potencia de salida (W)"
+          }
+        },
+        {
+          "key": "daily_energy",
+          "type": "number",
+          "label": {
+            "en": "Energy produced today (kWh)",
+            "fr": "Énergie produite aujourd'hui (kWh)",
+            "de": "Heute erzeugte Energie (kWh)",
+            "es": "Energía producida hoy (kWh)"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "inverter_status",
+      "label": {
+        "en": "Solar inverter",
+        "fr": "Onduleur solaire",
+        "de": "Solarwechselrichter",
+        "es": "Inversor solar"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Live power, energy of the day, temperature and inverter status.",
+        "fr": "Puissance en direct, énergie du jour, température et état de l'onduleur.",
+        "de": "Aktuelle Leistung, Tagesenergie, Temperatur und Status des Wechselrichters.",
+        "es": "Potencia en vivo, energía del día, temperatura y estado del inversor."
+      },
+      "icon": "sun",
+      "action_timeout_seconds": 30
     }
   ]
 }
