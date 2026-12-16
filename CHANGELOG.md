@@ -12,6 +12,16 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the ABB Aurora PowerOne integration, created from the Gladys JavaScript template.
+- ABB Aurora / Power-One inverter support over an RS485-to-Ethernet gateway (local TCP): output power, grid voltage and current, energy of the day, total energy and temperature.
+- Scene triggers `inverter_offline` and `inverter_online`, scene action `refresh_inverter`, dashboard widget `inverter_status`, and a "Test the inverter connection" button.
+- Manifest texts and documentation in English, French, German and Spanish; new cover image.
+
+### Changed
+
+- The SDK `@gladysassistant/integration-sdk` is at its latest version (0.16.1), no bump was needed.
+
+### Removed
+
+- The template demo devices, the Open-Meteo example and their manifest entries, tests and documentation.
 
 [Unreleased]: https://github.com/gboulvin/gladys-abb-aurora-powerone/commits/main

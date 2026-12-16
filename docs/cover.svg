@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b2a4a"/>
+      <stop offset="1" stop-color="#1d5a8f"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#sky)"/>
+  <!-- sun -->
+  <g transform="translate(640 120)" stroke="#ffb703" stroke-width="8" stroke-linecap="round">
+    <circle r="42" fill="#ffb703" stroke="none"/>
+    <line x1="0" y1="-62" x2="0" y2="-84"/><line x1="0" y1="62" x2="0" y2="84"/>
+    <line x1="-62" y1="0" x2="-84" y2="0"/><line x1="62" y1="0" x2="84" y2="0"/>
+    <line x1="44" y1="-44" x2="60" y2="-60"/><line x1="-44" y1="-44" x2="-60" y2="-60"/>
+    <line x1="44" y1="44" x2="60" y2="60"/><line x1="-44" y1="44" x2="-60" y2="60"/>
+  </g>
+  <!-- solar panel -->
+  <g transform="translate(70 250)">
+    <polygon points="30,0 250,0 220,150 0,150" fill="#12385f" stroke="#e6edf5" stroke-width="5"/>
+    <g stroke="#7fb2e0" stroke-width="3">
+      <line x1="103" y1="0" x2="73" y2="150"/><line x1="176" y1="0" x2="146" y2="150"/>
+      <line x1="15" y1="50" x2="235" y2="50"/><line x1="7" y1="100" x2="228" y2="100"/>
+    </g>
+  </g>
+  <!-- inverter box -->
+  <g transform="translate(400 255)">
+    <rect width="130" height="150" rx="14" fill="#e6edf5"/>
+    <rect x="18" y="20" width="94" height="44" rx="6" fill="#0b2a4a"/>
+    <polyline points="26,56 46,40 62,50 82,30 104,36" fill="none" stroke="#2ee59d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="35" cy="100" r="8" fill="#2ee59d"/><circle cx="65" cy="100" r="8" fill="#ffb703"/>
+    <rect x="18" y="122" width="94" height="8" rx="4" fill="#9fb4c9"/>
+  </g>
+  <!-- cables -->
+  <path d="M 285 345 C 340 345 340 330 400 330" fill="none" stroke="#ffb703" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 530 330 L 600 330" fill="none" stroke="#2ee59d" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 14"/>
+  <!-- grid pylon -->
+  <g stroke="#e6edf5" stroke-width="5" fill="none" stroke-linecap="round">
+    <path d="M 650 260 L 625 410 M 650 260 L 675 410 M 636 340 L 664 340 M 650 260 L 650 232 M 622 262 L 678 262 M 630 288 L 670 288"/>
+  </g>
+  <!-- title -->
+  <text x="400" y="85" font-family="Arial, Helvetica, sans-serif" font-size="64" font-weight="700" fill="#ffffff" text-anchor="middle">ABB Aurora</text>
+  <text x="400" y="140" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="400" fill="#ffb703" text-anchor="middle">PowerOne</text>
+  <text x="400" y="480" font-family="Arial, Helvetica, sans-serif" font-size="26" fill="#cfe0f1" text-anchor="middle">Solar inverter · RS485 · Gladys Assistant</text>
+</svg>
