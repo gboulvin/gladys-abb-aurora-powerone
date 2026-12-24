@@ -8,8 +8,8 @@
     "de": "Liest ABB Aurora / Power-One Solarwechselrichter per RS485: Leistung, Energie, Temperatur",
     "es": "Lee inversores solares ABB Aurora / Power-One por RS485: potencia, energía, temperatura"
   },
-  "version": "1.1.0",
-  "docker_image": "ghcr.io/gboulvin/gladys-abb-aurora-powerone:1.1.0",
+  "version": "1.1.1",
+  "docker_image": "ghcr.io/gboulvin/gladys-abb-aurora-powerone:1.1.1",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-abb-aurora-powerone/main/cover.png",
   "categories": ["energy"],
